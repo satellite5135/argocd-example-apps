@@ -6,6 +6,9 @@ metadata:
     argocd.argoproj.io/sync-wave: "0"
 spec:
   replicas: 1
+  selector:
+    matchLabels:
+      app: waves-web
   template:
     metadata:
       labels:
