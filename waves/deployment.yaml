@@ -1,0 +1,18 @@
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: waves-web
+  annotations:
+    argocd.argoproj.io/sync-wave: "0"
+spec:
+  replicas: 1
+  template:
+    metadata:
+      labels:
+        app: waves-web
+    spec:
+      containers:
+        - image: gcr.io/google-samples/gb-frontend:v5
+          name: waves-web
+          ports:
+            - containerPort: 80
